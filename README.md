@@ -1,16 +1,64 @@
-# React + Vite
+# Workflow Approval Management System (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend client SPA for the Workflow Approval Management System, built with **React**, **Vite**, **React Router**, and **Axios**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 1. Project Features
+*   **Modular Architecture**: Functional components with strict separation of DOM JSX and service API logic.
+*   **Axios Interceptors**: Transparent JWT attaching to outgoing headers and automatic session recovery cleanup upon receiving `401 Unauthorized` responses.
+*   **Role Routing Security**: Enforces path restrictions via layout router components (`ProtectedRoute` and `RoleRoute`).
+*   **Clean and Minimalist UI**: Functional styling for priority and status fields, overlay modals for request creation/review processing.
+*   **Vitest Test Suite**: 14 mock unit/integration tests running under jsdom.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 2. Directory Layout
+```
+frontend/src/
+├── api/          # Axios client, interceptors, requestsApi and reviewerApi
+├── components/   # Navbar, RequestCard, RequestFormModal, ReviewActionModal
+├── context/      # AuthContext state hooks
+├── pages/        # Login, OAuthCallback, RequesterDashboard, ReviewerDashboard
+├── routes/       # ProtectedRoute and RoleRoute wrappers
+├── tests/        # setup.js and Vitest test suites
+├── App.jsx       # App route structures
+└── main.jsx      # Entrypoint mounting DOM
+```
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 3. Environment Configurations
+
+Create a `.env` file inside the `frontend/` directory:
+```env
+# URL pointing to the backend FastAPI port
+VITE_API_URL=http://localhost:8000/api/v1
+```
+
+---
+
+## 4. Local Setup & Execution
+
+### Prerequisites
+*   Node.js v18+
+*   npm
+
+### 4.1 Install Dependencies
+Run from the `frontend/` directory:
+```bash
+npm install
+```
+
+### 4.2 Start Development Server
+```bash
+npm run dev
+```
+The application will start at `http://localhost:5173`.
+
+### 4.3 Running the Tests
+To execute the unit and mock testing suites:
+```bash
+npm run test
+```
+Vitest will run the 14 tests in the jsdom environment and output statistics.
